@@ -87,7 +87,9 @@ fig = model.plot_components(forecast)
 - **Avoid Prophet** for high-frequency, multivariate, or irregularly changing patterns.  
 - Always validate with out-of-sample tests (e.g., `cross_validation` in Prophet).  
 
-### **Summary: Controlling Factors in Prophet**
+---
+
+### **Controlling Factors in Prophet**
 
 #### **How Controlling Factors Are Captured**  
 - **Explicit Regressors**: Prophet allows direct inclusion of known control variables (e.g., marketing spend, temperature) via `add_regressor()`.  
