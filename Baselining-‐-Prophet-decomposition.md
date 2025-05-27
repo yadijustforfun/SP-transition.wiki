@@ -87,4 +87,35 @@ fig = model.plot_components(forecast)
 - **Avoid Prophet** for high-frequency, multivariate, or irregularly changing patterns.  
 - Always validate with out-of-sample tests (e.g., `cross_validation` in Prophet).  
 
-Would you like a comparison with STL or TBATS decomposition?
+### **Summary: Controlling Factors in Prophet**
+
+#### **How Controlling Factors Are Captured**  
+- **Explicit Regressors**: Prophet allows direct inclusion of known control variables (e.g., marketing spend, temperature) via `add_regressor()`.  
+- **Holidays/Events**: Modeled as binary indicators (e.g., `1` on Black Friday).  
+- **Linear or Nonlinear Effects**: By default, regressors have linear effects, but custom adjustments can capture nonlinear relationships.  
+
+#### **Why This Works**  
+- **Interpretability**: Each regressor’s contribution is quantified with clear coefficients.  
+- **Uncertainty Estimation**: Provides posterior intervals for regressor impacts (if using MCMC).  
+- **Flexibility**: Handles missing data and supports dynamic regressors (time-varying effects).  
+
+#### **Can You Read Out Contributions?**  
+- **Yes, explicitly**:  
+  - **`plot_components()`**: Visualizes marginal effects of each regressor.  
+  - **Forecast DataFrame**: Columns like `regressor_effect` show the contribution over time.  
+- **Example**:  
+  ```python
+  model.plot_components(forecast)  # Shows holiday + regressor impacts
+  ```
+
+#### **When to Use Prophet**  
+- **Known controls** (e.g., promotions, weather).  
+- **Interpretable forecasts** (need to explain driver contributions).  
+- **Univariate time series** with external factors.  
+
+#### **Limitations**  
+- **Univariate only**: No native support for multivariate dependencies.  
+- **Linear assumptions**: Nonlinear effects require manual feature engineering.  
+
+#### **Key Takeaway**  
+Prophet excels when you need **transparent, quantifiable control factors** (e.g., "Marketing spend increased sales by 10% ± 2%"). Use it for business-friendly explanations over latent methods like ALS.
