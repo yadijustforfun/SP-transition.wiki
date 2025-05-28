@@ -46,7 +46,7 @@ Due to the great flexibility of Weibull PDF and more freedom in hyperparameter s
 
 If the description above is too complicated, you can access the adstock helper plot in Robyn which visualizes how the three adstock options Geometric, Weibull CDF & Weibull PDF are transforming the data as the parameter changes. See below for example charts:
 
-![ad stock curves](link_to_ad_stock_curves_image)
+![](https://facebookexperimental.github.io/Robyn/img/adstock-qs.png)
 
 ### Saturation
 Robyn utilizes the Hill function to reflect the saturation of each media channel. A Hill function is a two-parametric function in Robyn with alpha and gamma:
@@ -56,4 +56,4 @@ Robyn utilizes the Hill function to reflect the saturation of each media channel
 
 You can also access the helper plot to see how the Hill function transforms as the parameter changes - see below for some example saturation charts:
 
-![hill curves](link_to_hill_curves_image)
+![](https://facebookexperimental.github.io/Robyn/img/hillFunction1.png)
